@@ -21,247 +21,462 @@ This Break Through Tech AI Studio project develops machine learning tools and an
 | Bomi Shin | [@b2507s](https://github.com/b2507s) | Model evaluation, performance analysis, and model fine-tuning |
 | Eiliyah Sarowar | [@eilstars](https://github.com/eilstars) | Data cleaning and model comparison |
 
+## # Predicting Supply Chain Disruptions | Accenture 2B
+
+**Break Through Tech AI Studio — Fall 2026**
+
 ## Project Highlights
 
-- Developed classification and regression approaches to predict supply chain disruptions and quantify risk.
-- Compared Random Forest, XGBoost, and related machine-learning approaches.
-- Built an interactive **Streamlit Supply Chain Risk Radar** for scenario-based disruption risk assessment.
-- Added risk-tier classification, driver attribution, seasonal and route alerts, port comparisons, and what-if workarounds.
-- Organized exploratory analysis, model development, data cleaning, and dashboard artifacts in a reproducible repository.
+- Developed an end-to-end machine learning system using **Random Forest and XGBoost** to predict next-week supply chain disruptions using operational, geopolitical, economic, and transportation data.
+- Integrated **6 datasets covering 50 international trade routes across 10 countries and 626 weeks (2015–2026)** to identify patterns associated with shipping delays and disruptions.
+- Achieved an out-of-sample **ROC-AUC of 0.62** in the Random Forest evaluation, demonstrating the model's ability to distinguish disruption risk while identifying opportunities to improve generalization.
+- Applied **SHAP-based explainability and feature importance analysis** to identify key disruption drivers, including geopolitical risk, shipping delays, freight costs, and commodity prices.
+- Developed a financial impact and intervention framework to evaluate potential mitigation strategies across air, rail, road, and sea transportation.
+- Built an interactive **Streamlit Supply Chain Risk Radar** to visualize route-level risk, compare alternative ports, explore what-if scenarios, and generate mitigation recommendations.
+
+---
+
+##  Setup and Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Break-Through-Tech/Accenture-2B-predict-the-supply-chain-disruptions.git
+
+cd Accenture-2B-predict-the-supply-chain-disruptions
+```
+
+### 2. Set Up the Environment
+
+Create and activate a Python virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+**Mac/Linux:**
+```bash
+source venv/bin/activate
+```
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+Install the required machine learning and data processing libraries:
+
+```bash
+pip install pandas numpy matplotlib scikit-learn xgboost shap
+```
+
+For the interactive dashboard:
+
+```bash
+pip install streamlit joblib
+```
+
+### 4. Access the Dataset
+
+The project uses the Global Supply Chain Disruption Dataset (2015–2026), consisting of six interconnected CSV datasets.
+
+Original challenge dataset reference:
+
+[Kaggle – Datathon 2022 UPC Accenture](https://www.kaggle.com/competitions/datathon-2022-upc-accenture/overview)
+
+Download and organize the datasets in the `data/` directory.
+
+### 5. Run the Notebooks
+
+Launch Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+Recommended workflow:
+
+1. Run `data/dataCleaning.ipynb` to clean, merge, and preprocess the datasets.
+2. Explore the modeling notebooks in `notebooks/`.
+3. Run the Random Forest and XGBoost experiments.
+4. Execute the evaluation notebooks to reproduce model comparisons and financial impact analyses.
+
+### 6. Run the Streamlit Dashboard
+
+Navigate to the dashboard directory:
+
+```bash
+cd dashboard
+```
+
+Train the model and generate the required artifacts:
+
+```bash
+python train_model.py --csv "PATH/TO/model_ready_dataset.csv"
+```
+
+Launch the dashboard:
+
+```bash
+streamlit run app.py
+```
+
+**Note:** The dashboard requires the trained model artifacts and model-ready dataset. Update file paths to match your local dataset organization.
+
+---
 
 ## Project Overview
 
-Supply chains can be disrupted by weather, congestion, geopolitical events, factory shutdowns, seasonality, and other operational conditions. The goal of this project is to predict the likelihood of disruption and provide decision-makers with interpretable risk signals and mitigation options.
+### Program and Host Company
 
-### Objective and scope
+This project was developed as part of the **Break Through Tech AI Studio Fall 2026 program**, in collaboration with Accenture.
 
-The project uses operational and contextual information to:
+**Host Company:** Accenture  
+**Challenge:** Predicting Supply Chain Disruptions  
+**Challenge Advisor:** Ashok Shivarajan  
+**AI Studio Coach:** Swagath Babu
 
-- Estimate disruption risk for the next week.
-- Identify high-risk suppliers, routes, ports, and risk drivers.
-- Compare possible shipping-port alternatives.
-- Support scenario planning and proactive mitigation decisions.
+### Problem Statement
 
-The analysis covers 2015–2026 route operations and related commodity, geopolitical, trade-route, country, and timeline data. It does not claim to predict every real-world disruption; instead, it provides a decision-support view that combines weekly model probabilities with explainable what-if analysis and seasonal alerts.
+Global supply chains face increasing uncertainty from geopolitical conflicts, extreme weather, port congestion, commodity price fluctuations, and transportation delays.
 
-### Business relevance
+These disruptions can create cascading operational consequences, including increased freight costs, delayed deliveries, inventory shortages, and financial losses.
 
-Accurate, earlier disruption signals can help supply-chain teams prioritize inventory buffers, reroute shipments, adjust suppliers, and negotiate alternate capacity before disruption costs accumulate. The project supports Accenture's focus on improving organizational performance and customer value by turning fragmented operational data into an interpretable risk score and action-oriented dashboard.
+Traditional supply chain management often relies on historical reporting and reactive responses after disruptions have already occurred.
 
-Data
-The primary data source is the Global Supply Chain Disruption Dataset (2015–2026) stored as a ZIP archive in data/. The challenge brief also references a Kaggle supply-chain competition dataset. The archive contains six related CSV tables:
+Our project addresses this challenge by developing a predictive machine learning system that identifies potential supply chain disruptions before they happen and translates predictive insights into actionable business decisions.
 
-Table	Rows	Columns	Main content
-weekly_route_operations.csv	31,300	13	Weekly route volume, delay, freight cost, congestion, fuel, weather, geopolitical risk, route status, and emissions
-geopolitical_events.csv	10,003	7	Event type, date, region, severity, duration, and modeled risk increase
-commodity_market.csv	626	7	Oil, natural gas, steel, wheat, copper, and commodity stress
-weekly_timeline.csv	626	1	Timeline dates for the weekly observations
-trade_routes.csv	50	7	Route endpoints, distance, shipping method, route type, and estimated transit time
-country_metadata.csv	10	9	Country/region demographics, trade dependency, port capacity, and logistics performance
-The model-ready Random Forest table is 31,050 rows by 133 columns. The disruption target target_disrupted_next_week is highly imbalanced: 30,058 records are class 0 and 992 are class 1 (3.19% disrupted).
+### Project Objectives
 
-The data/dataCleaning.ipynb notebook documents preprocessing work. In the dashboard pipeline, the training target is:
+Our solution focuses on three primary objectives:
 
-Text
-target_disrupted_next_week
-Key preprocessing and modeling considerations include:
+**1. Predict Disruptions**
 
-Handling categorical features and missing values.
-Creating lag, rolling-window, and time-based features.
-Preventing leakage from time information when required.
-Using a stratified train/test split with a fixed random state.
-Evaluating class imbalance and uncertainty.
-Data Exploration
-The team explored the supply-chain data and compared multiple model formulations. The notebooks include exploratory analyses and experiments with Random Forest, XGBoost, and an additional general ML workflow.
+Develop machine learning models to classify and forecast next-week supply chain disruptions using historical operational and contextual data.
 
-The dashboard training pipeline uses a 25% test split, a fixed random state of 42, and stratified sampling. It exports the resulting data and model artifacts for scenario scoring and baseline comparisons.
+**2. Identify High-Risk Routes**
 
-Key exploratory findings
-![Weekly route-operation status counts](docs/eda_route_status.png)
+Generate risk scores to identify vulnerable transportation routes, ports, and destinations while identifying early warning signals.
 
-Figure 1 — Route-status distribution. Most of the 31,300 route-weeks are normal or delayed, while disrupted observations are the minority. This imbalance motivates stratified splitting and class-aware model settings.
+**3. Quantify Business Impact**
 
-![Shipping delay distribution by route status](docs/eda_delay_by_status.png)
+Translate predictive insights into financial projections and potential mitigation strategies to support supply chain decision-making.
 
-Figure 2 — Delay by route status. Delayed route-weeks have a visibly higher median shipping delay than normal route-weeks, confirming delay data as a useful operational signal for risk classification.
+### Real-World Significance
 
-Additional workflow findings include:
+The project aims to support supply chain managers and logistics decision-makers by:
 
-Disruption is rare relative to normal operations, so accuracy alone is misleading.
-Freight cost, port congestion, weather, geopolitical risk, lead/lag variables, and time features are important candidate predictors.
-The data contains missing values and categorical fields that require cleaning and encoding before modeling.
-Time-based lag and rolling features can leak future or repeated temporal information if not carefully constructed.
-Data Cleaning and Preprocessing
-Key cleaning and feature preparation steps are documented in data/dataCleaning.ipynb and the model notebooks:
+- Identifying vulnerable shipping routes before disruptions occur.
+- Prioritizing high-risk shipments and transportation networks.
+- Understanding the operational and geopolitical factors contributing to elevated risk.
+- Evaluating alternative ports and transportation methods.
+- Comparing potential intervention strategies and their financial implications.
 
-Read and combine route operations with commodity, geopolitical, country, timeline, and route metadata.
-Normalize field names and parse dates.
-Convert categorical variables to numeric form using one-hot encoding or equivalent transformations.
-Impute or remove missing values according to feature availability.
-Engineer lag and rolling-window features, calendar features, and time-derived variables.
-Create the weekly disruption target target_disrupted_next_week.
-Use a stratified 25% holdout to preserve the disruption class distribution.
-Fix the random seed at 42 for reproducible splits and model runs.
-Exclude highly direct or post-outcome fields where they could leak target information.
-Assumption: the available weekly observations are the unit of modeling and prediction. The dashboard interprets a model probability as an estimated probability of disruption in the next week; it is not a guarantee or a causal estimate.
+---
 
-Model Development
-Model experiments
-The repository contains notebooks for:
+##  Data Exploration
 
-Random Forest modeling.
-XGBoost modeling with hyperparameter tuning and ROC-AUC scoring.
-A broader ML workflow and policy evaluation.
-Data cleaning and feature preparation.
-The XGBoost experiment uses 5-fold stratified cross-validation and grid searches over estimators, tree depth, learning rate, subsampling, and column subsampling. It optimizes ROC-AUC and reports in-sample and out-of-sample MSE and ROC-AUC.
+### Dataset Overview
 
-Interactive Random Forest dashboard
-dashboard/train_model.py trains a Random Forest classifier with:
+Our project integrates six datasets covering 50 international trade routes across 10 countries and 626 weekly observations from 2015 to 2026.
 
-150 estimators.
-Maximum depth of 15.
-Minimum of 5 samples per split.
-Minimum of 2 samples per leaf.
-Square-root feature sampling.
-Balanced subsampling.
-Fixed random state of 42.
-The dashboard scores scenarios with test-set-derived probability thresholds and organizes disruption probability into Low, Moderate, Elevated, and High risk tiers.
+**Data Format:** CSV  
+**Number of Datasets:** 6  
+**Total Operational Observations:** 31,300
 
-Why these methods
-Random Forest is robust to mixed numeric features, captures non-linear relationships, provides feature importance, and supports class balancing.
-XGBoost is included as a complementary boosted-tree baseline because it can learn interactions and often performs strongly on tabular operational data.
-Logistic Regression provides a simple interpretable comparison in the general ML experiment.
-Rule-based seasonal alerts supplement the model for known operational windows such as hurricane season, Lunar New Year, peak retail season, and canal constraints.
-ROC-AUC measures ranking ability, while MSE, PR-AUC, accuracy, precision, recall, F1, confusion matrices, and intervention cost provide complementary views.
-The technical pipeline is:
+| Dataset | Rows | Description |
+|---|---:|---|
+| `weekly_route_operations` | 31,300 | Shipping delays, freight costs, congestion, weather, geopolitical risk, and route status. |
+| `geopolitical_events` | 10,003 | Event type, severity, affected regions, duration, and risk increases. |
+| `commodity_market` | 626 | Weekly oil, natural gas, steel, wheat, and copper prices, plus a stress index. |
+| `weekly_timeline` | 626 | Weekly calendar dates from January 2015 to December 2026. |
+| `trade_routes` | 50 | Origin, destination, transportation distance, shipping method, and transit days. |
+| `country_metadata` | 10 | Income group, trade dependency, port capacity, and logistics index. |
 
-Text
-ZIP CSV tables
-  -> cleaning and joins
-  -> categorical encoding and feature engineering
-  -> stratified train/test or chronological validation
-  -> model fitting and threshold/tier selection
-  -> held-out metrics and model comparison
-  -> exported model, metadata, and reference data
-  -> Streamlit scenario scoring and what-if dashboard
-Results & Key Findings
-The repository demonstrates model experimentation and an interactive decision-support prototype. The dashboard reports test-set ROC-AUC, MSE, probability tiers, observed disruption rates by tier, and model risk attributions.
+### Data Preprocessing
 
-Experiment	Holdout metric	Baseline/comparison	Interpretation
-Random Forest, disruption target	Test ROC-AUC 0.6226; test MSE 0.0515	In-sample ROC-AUC 0.9984; in-sample MSE 0.0318	Moderate generalization: substantial overfit from time and repeated features
-Random Forest, 3 route-status classes	Test accuracy 68.7%; macro F1 57.2%	Majority-class baseline 63.9% accuracy	Exceeds the simple majority baseline, but disrupted-route recall remains limited
-Policy evaluation	Chronological test MAE 2.55 days	64% threshold-classifier accuracy; $0 net modeled savings	The current intervention policy does not yet create demonstrated cost savings
-The negative policy result is useful: it shows that adding an intervention policy is not automatically beneficial and that intervention thresholds and costs require further validation.
+We performed the following preprocessing steps:
 
-The dashboard includes:
+- Integrated the six datasets into a unified modeling dataset.
+- Cleaned and standardized numerical and categorical variables.
+- Processed temporal variables and weekly observations.
+- Engineered lagged and rolling-window features to capture historical operational trends.
+- Constructed the next-week disruption prediction target.
+- Prepared model-ready features for classification and regression experiments.
 
-Probability and percentile comparisons against historical scenarios.
-Risk-driver and what-if contribution charts.
-A U.S. destination-state and port-risk map.
-Alternative-port rankings and distance comparisons.
-Seasonal route alerts and workarounds.
-Setup and Installation
-Prerequisites
-Python 3.9 or later recommended.
-Jupyter Notebook or JupyterLab for the notebooks.
-A working internet connection for package installation.
-Clone the repository
-bash
-git clone https://github.com/Break-Through-Tech/Accenture-2B-predict-the-supply-chain-disruptions.git
-cd Accenture-2B-predict-the-supply-chain-disruptions
-Run the notebooks
-bash
-python -m pip install --upgrade pip
-pip install pandas numpy matplotlib scikit-learn xgboost jupyter
-jupyter notebook
-Open notebooks from the notebooks/ directory and place data paths at project-relative locations rather than local absolute paths.
+### Exploratory Data Analysis Findings
 
-Run the Supply Chain Risk Radar dashboard
-bash
-cd dashboard
-python -m pip install -r requirements.txt
-python train_model.py --csv "PATH/TO/model_ready_dataset.csv"
-streamlit run app.py
-train_model.py creates model artifacts in dashboard/artifacts/:
+**1. Distribution of Route Status**
 
-model.joblib
-meta.json
-reference.csv.gz
-Use --drop-time-features to exclude year and weeks_since_start from training when testing the model's ability to generalize to new time periods.
+Across 31,300 route-week observations:
 
-Dashboard Features
-Origin, destination, industry, route, ship date, and port selection.
-Adjustable operational conditions such as congestion, delay, inventory, shipping costs, and fuel costs.
-Random Forest disruption probability with percentile and historical context.
-Risk-driver attribution and all-drivers-neutral what-if analysis.
-Port comparison by modeled risk and distance.
-Seasonal, weather, holiday, and chokepoint alerts.
-Workaround recommendations for elevated-risk scenarios.
-The dashboard requires model artifacts before it will start. Train the model with dashboard/train_model.py using a CSV containing target_disrupted_next_week.
+| Route Status | Observations | Percentage |
+|---|---:|---:|
+| Normal | 10,187 | 32.8% |
+| Delayed | 19,882 | 64.0% |
+| Disrupted | 981 | 3.2% |
 
-Code Highlights
-File or directory	Responsibility
-notebooks/Accenture_ML_model.ipynb	End-to-end modeling, validation, baseline comparisons, threshold analysis, and policy-cost experiment
-notebooks/Accentre2B_RandomForestModel.ipynb	Main Random Forest experiment, train/test metrics, confusion matrix, feature importance, and ROC curve
-notebooks/Accenture2B_ML Model.ipynb	Chronological route-status experiment and majority-class baseline comparison
-notebooks/Accenture2B_XGBoostModel	XGBoost tuning experiment and ROC-AUC cross-validation
-notebooks/evaluate_policy-2.ipynb	Layered delay, disruption, and financial-impact policy evaluation
-data/dataCleaning.ipynb	Dataset cleaning and preparation workflow
-dashboard/train_model.py	Trains the Random Forest, creates risk tiers, and exports model artifacts
-dashboard/engine.py	Builds scenarios, scores probabilities, attributes drivers, and compares candidate ports
-dashboard/app.py	Streamlit interface for scenarios, charts, alerts, maps, and workarounds
-dashboard/config.py	Ports, routes, industries, calendar rules, weights, and recommendation playbooks
-Discussion and Reflection
-What worked
-Tree-based models handled the mixed operational, geographic, and temporal features more effectively than a no-signal baseline in the route-status experiment.
-Random Forest produced interpretable feature rankings and supported a working scenario dashboard.
-Stratified holdouts and fixed random seeds made experiments reproducible.
-Combining model probabilities with lane baselines, seasonal rules, and what-if neutralization made the prototype more useful than a standalone score.
-What did not work
-The disruption-target Random Forest generalizes weakly: test ROC-AUC is 0.6226, far below its 0.9984 training score.
-Severe class imbalance suppresses disruption detection and makes a high-accuracy result misleading.
-Time features such as year and weeks_since_start dominate importance and may capture memorized temporal patterns rather than stable operational relationships.
-The policy experiment improved no current metric and produced $0 net modeled savings under its tested assumptions.
-Why
-The gap between training and test performance is consistent with overfitting, temporal drift, and the difficulty of learning a rare event from limited positive observations. Some useful signals are also contextual or external: weather, port closures, labor disputes, and geopolitical shocks may not be fully represented in the supplied tables. A strong benchmark should therefore use chronological splits, stronger rare-event metrics, and domain-tested intervention costs.
+The dataset is highly imbalanced, with severe disruptions accounting for only 3.2% of observations.
 
-Next Steps
-Publish final, reproducible notebook outputs and exact model artifacts.
-Improve minority-class precision and recall with temporal validation, class weighting, calibration, and resampling tests.
-Add robust cross-validation and a strictly chronological holdout that does not allow future-looking features.
-Remove or isolate dominant time features to test whether the model generalizes across dates.
-Evaluate fairness and calibration across industries, regions, routes, and shipping modes.
-Validate seasonal, geopolitical, and work-around rules against external, domain-authoritative sources.
-Revisit intervention thresholds using shipment-specific costs and end-to-end delay impacts.
-Add automated data ingestion, data validation, retraining, and model-performance monitoring.
-Improve portability by removing notebook-local absolute paths and pinning reproducible dependency versions.
-License
-This repository does not currently contain a license file. In the absence of an explicit open-source license, reuse rights are not granted. The team should have the Challenge Advisor approve a license before distributing reuse terms to external users.
+**2. Key Correlated Features**
 
-Thank you to Challenge Advisor Calvin Miller, AI Studio Coach Swagath Babu, and the Break Through Tech AI Studio team for their guidance and support.
+Exploratory correlation analysis identified several variables associated with next-week disruption:
 
-Code
-Ask a follow-up. Type @ to add references.
+- Oil prices.
+- Weeks since the beginning of the dataset.
+- Year.
+- Shipping delays and rolling delay averages.
+- Geopolitical risk scores.
+- Freight costs.
 
-## Repository Structure
+Oil prices exhibited the strongest positive Pearson correlation in the initial correlation analysis.
 
-```text
-.
-├── Challenge-Project-Overview.md
-├── Getting-Started-for-Fellows.md
-├── data/
-│   ├── Global Supply Chain Disruption Dataset (2015–2026).zip
-│   └── dataCleaning.ipynb
-├── notebooks/
-│   ├── Accenture_ML_model.ipynb
-│   ├── Accenture2B_ML Model.ipynb
-│   ├── Accentre2B_RandomForestModel.ipynb
-│   ├── Accenture2B_RandomForestModel.html
-│   ├── Accenture2B_XGBoostModel
-│   └── evaluate_policy-2.ipynb
-└── dashboard/
-    ├── app.py
-    ├── engine.py
-    ├── train_model.py
-    ├── config.py
-    └── requirements.txt
+**3. Data Challenges**
+
+Several challenges influenced the modeling process:
+
+- Severe class imbalance, making disruption detection difficult.
+- Temporal dependencies between weekly observations.
+- Potential data leakage from time-based features.
+- Complex interactions between geopolitical, economic, and operational factors.
+- Differences in risk patterns across transportation methods and geographic regions.
+
+---
+
+## Model Development
+
+### Machine Learning Approaches
+
+We experimented with multiple machine learning techniques to identify the most effective approach for predicting supply chain disruptions.
+
+**1. Random Forest**
+
+Random Forest was used as a primary classification approach to predict next-week disruption probabilities.
+
+The model captures nonlinear relationships and interactions between operational variables while supporting feature importance analysis and probability-based risk scoring.
+
+Dashboard training configuration:
+
+| Hyperparameter | Value |
+|---|---:|
+| Number of estimators | 150 |
+| Maximum depth | 15 |
+| Minimum samples split | 5 |
+| Minimum samples leaf | 2 |
+| Feature sampling | Square root |
+| Class balancing | Balanced subsampling |
+
+**2. XGBoost**
+
+We explored XGBoost to evaluate whether gradient-boosted decision trees could improve predictive performance.
+
+The modeling process included:
+
+- Hyperparameter tuning.
+- Five-fold stratified cross-validation.
+- Learning-rate optimization.
+- Tree-depth and estimator adjustments.
+- ROC-AUC-based evaluation.
+
+**3. Logistic Regression**
+
+Logistic Regression was included as an interpretable baseline for comparing traditional statistical classification against more complex tree-based models.
+
+### Feature Engineering
+
+We incorporated operational and contextual variables, including:
+
+- Geopolitical risk scores and lagged values.
+- Weather disruption indicators.
+- Shipping delays and rolling averages.
+- Freight costs.
+- Port congestion.
+- Commodity prices.
+- Transportation route characteristics.
+- Geographic and country-level indicators.
+
+### Model Evaluation
+
+We evaluated models using multiple metrics:
+
+| Metric | Purpose |
+|---|---|
+| ROC-AUC | Measures the ability to distinguish disruption from non-disruption observations. |
+| PR-AUC | Evaluates precision and recall under class imbalance. |
+| Accuracy | Measures overall classification correctness. |
+| Precision | Measures the reliability of predicted disruptions. |
+| Recall | Measures the proportion of actual disruptions detected. |
+| F1-Score | Balances precision and recall. |
+| MAE / MSE | Evaluates prediction errors in delay and regression experiments. |
+
+We also examined the difference between training and out-of-sample performance to assess model generalization and overfitting.
+
+---
+
+## 📈 Results & Key Findings
+
+### 1. Random Forest Model Performance
+
+The Random Forest evaluation demonstrated a substantial difference between training and testing performance.
+
+| Metric | Training | Testing |
+|---|---:|---:|
+| ROC-AUC | 0.998 | 0.620 |
+
+The high training ROC-AUC and considerably lower testing ROC-AUC indicate overfitting.
+
+Although the model captures patterns within the training data, its ability to generalize to unseen observations remains a key area for improvement.
+
+A separate next-week disruption experiment reported a ROC-AUC of approximately 0.415, highlighting the sensitivity of performance to the modeling and validation setup.
+
+### 2. Feature Importance and Explainability
+
+We used feature importance analysis and SHAP-based explainability to investigate the factors contributing to disruption risk.
+
+Key influential features included:
+
+- Geopolitical risk scores.
+- Weather disruption scores.
+- Shipping delays.
+- Freight costs.
+- Port congestion.
+- Commodity market indicators.
+
+Our analysis suggests that both operational conditions and external economic and geopolitical factors contribute to supply chain vulnerability.
+
+### 3. Geographic Risk Analysis
+
+We conducted geographic analysis to identify potentially vulnerable shipping entry points and destination regions.
+
+This analysis provides a framework for:
+
+- Identifying high-risk ports.
+- Comparing geographic exposure.
+- Evaluating alternative shipping destinations.
+- Understanding regional supply chain vulnerabilities.
+
+### 4. Financial Impact and Intervention Analysis
+
+We developed a financial impact framework to evaluate potential mitigation strategies across air, rail, road, and sea transportation.
+
+Our analysis examined:
+
+- Predicted intervention rates by shipping method.
+- Baseline versus model-guided intervention policies.
+- Illustrative delay and disruption costs.
+- Potential financial exposure under alternative scenarios.
+
+The scenario analysis identified road transportation as having the highest recommended intervention rate, approximately 51.6%.
+
+However, the tested intervention policy produced approximately $0 in net modeled savings. This demonstrates that identifying risk does not automatically translate into financial benefits without effective intervention strategies and realistic cost assumptions.
+
+### 5. Interactive Supply Chain Risk Radar
+
+We developed a Streamlit dashboard to operationalize model predictions and provide an interactive decision-support experience.
+
+Key functionalities include:
+
+- **Risk Assessment:** Estimate disruption probabilities and assign route-level risk tiers.
+- **Risk Attribution:** Identify operational factors contributing to elevated risk.
+- **What-If Analysis:** Explore how changes in individual risk drivers affect predicted probabilities.
+- **Alternative Port Comparison:** Compare potential alternative ports using modeled risk and transportation distance.
+- **Seasonal Alerts:** Identify potentially vulnerable periods and operational conditions.
+- **Mitigation Recommendations:** Generate suggested workarounds for elevated-risk scenarios.
+
+---
+
+## 🚀 Next Steps
+
+### 1. Improve Model Generalization
+
+The substantial gap between training and testing ROC-AUC indicates overfitting.
+
+Future work will focus on:
+
+- Chronological train-validation-test splits.
+- Reducing dependence on time-derived features.
+- Evaluating performance across unseen time periods.
+- Improving probability calibration.
+- Testing additional regularization strategies.
+
+### 2. Address Class Imbalance
+
+Severe disruptions represent only approximately 3.2% of observations.
+
+We plan to explore:
+
+- Class weighting.
+- SMOTE and other resampling approaches.
+- Decision threshold optimization.
+- Precision-recall trade-offs.
+- Improved minority-class recall.
+
+The goal is to identify high-cost disruptions while minimizing false alarms.
+
+### 3. Incorporate Real-Time External Data
+
+Future iterations could integrate:
+
+- Live shipping and vessel-tracking data.
+- Port congestion and closure updates.
+- Weather forecasts.
+- Geopolitical news and event data.
+- Real-time commodity prices.
+
+This would help validate whether the model can generalize beyond historical Kaggle data.
+
+### 4. Extend Forecasting Horizons
+
+Expand beyond next-week predictions to forecast potential disruptions 4–8 weeks in advance, giving supply chain managers more time to adjust inventory, suppliers, and transportation routes.
+
+### 5. Optimize Mitigation Recommendations
+
+Develop a more sophisticated decision-support framework that incorporates shipment-specific costs, intervention effectiveness, alternative transportation capacity, and expected financial losses.
+
+### 6. Enhance the Interactive Dashboard
+
+Continue developing the Streamlit Supply Chain Risk Radar with automated data ingestion, live risk monitoring, model retraining, and performance tracking.
+
+---
+
+## 📝 License
+
+No open-source license has been specified for this project yet.
+
+A license such as the [MIT License](https://opensource.org/license/mit) may be considered, subject to approval from the Accenture Challenge Advisor and confirmation of dataset redistribution rights.
+
+---
+
+## 📄 References
+
+1. [Kaggle – Datathon 2022 UPC Accenture](https://www.kaggle.com/competitions/datathon-2022-upc-accenture/overview) — Original challenge dataset reference.
+2. [Scikit-learn Documentation](https://scikit-learn.org/stable/) — Machine learning models, preprocessing, and evaluation.
+3. [XGBoost Documentation](https://xgboost.readthedocs.io/) — Gradient-boosted decision trees.
+4. [SHAP Documentation](https://shap.readthedocs.io/) — Explainable machine learning and feature attribution.
+5. [Streamlit Documentation](https://docs.streamlit.io/) — Interactive dashboard development.
+
+---
+
+## 🙏 Acknowledgements
+
+We would like to thank:
+
+- **Ashok Shivarajan**, our Accenture Challenge Advisor, for providing the industry challenge.
+- **Swagath Babu**, our Break Through Tech AI Studio Coach, for his guidance and support.
+- **Accenture**, for presenting an industry-relevant challenge that allowed us to explore machine learning applications in supply chain resilience.
+- **Break Through Tech**, for providing the opportunity to collaborate on an applied AI/ML project.
+
+### Team Accenture 2B
+
+- Jacky Lin
+- Bomi Shin
+- Eiliyah Sarowar
+- Valeria Olguin
+- Chelsea Romero Carino
+- Zejd Avdovic
+- Renee Ngai
+
