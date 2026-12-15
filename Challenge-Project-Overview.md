@@ -32,11 +32,11 @@ An end-to-end machine learning and supply chain intelligence project that predic
 
 ---
 
-## 🏢 About Accenture
+##  About Accenture
 
 [Accenture](https://www.accenture.com/) is a global professional services company providing strategy, consulting, technology, and operations services. Through innovative technologies and data-driven solutions, Accenture helps organizations improve operational performance, strengthen business resilience, and deliver value to customers.
 
-## 🎯 Project Overview
+##  Project Overview
 
 Global supply chains face increasing uncertainty from geopolitical conflicts, extreme weather, port congestion, commodity price fluctuations, transportation delays, and other operational disruptions.
 
@@ -69,7 +69,7 @@ The system is designed to help supply chain decision-makers:
 
 ---
 
-## 🎯 Business Objectives
+## Business Objectives
 
 Our project focuses on three primary objectives:
 
@@ -129,7 +129,7 @@ The target is highly imbalanced, making accurate identification of rare disrupti
 
 ---
 
-## 🔍 Exploratory Data Analysis
+## Exploratory Data Analysis
 
 We conducted exploratory data analysis (EDA) to understand the distribution of supply chain disruptions and identify potential predictors.
 
@@ -170,7 +170,7 @@ Oil prices exhibited the strongest positive Pearson correlation with next-week d
 
 ---
 
-## 🛠️ Data Cleaning and Feature Engineering
+##  Data Cleaning and Feature Engineering
 
 The six datasets were integrated into a unified modeling pipeline.
 
@@ -191,7 +191,7 @@ We also considered temporal information leakage, particularly when engineering l
 
 ---
 
-## 🤖 Machine Learning Methodology
+## Machine Learning Methodology
 
 We experimented with multiple machine learning approaches to evaluate their effectiveness in identifying supply chain disruptions.
 
@@ -639,7 +639,7 @@ Extend the current Streamlit prototype into a more comprehensive operational mon
 
 ---
 
-## 👥 Team Members
+##  Team Members
 
 **Accenture 2B — Break Through Tech AI Studio, Fall 2026**
 
@@ -655,7 +655,7 @@ Extend the current Streamlit prototype into a more comprehensive operational mon
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 We would like to express our gratitude to:
 
