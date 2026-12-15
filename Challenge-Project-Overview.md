@@ -87,7 +87,7 @@ Translate model predictions into financial and operational insights through cost
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 **Primary Dataset:** Global Supply Chain Disruption Dataset (2015–2026)  
 **Original Challenge Dataset Reference:** [Kaggle – Datathon 2022 UPC Accenture](https://www.kaggle.com/competitions/datathon-2022-upc-accenture/overview)
@@ -295,7 +295,7 @@ These results reinforce the importance of temporal validation and preventing the
 
 ---
 
-## 🔬 Explainability and Geographic Risk Analysis
+## Explainability and Geographic Risk Analysis
 
 Predictive performance alone is insufficient for supply chain decision-making. Managers must also understand why particular routes receive elevated risk scores.
 
@@ -328,7 +328,7 @@ By combining geographic information with predictive risk scores, the system prov
 
 ---
 
-## 💰 Financial Impact and Intervention Analysis
+## Financial Impact and Intervention Analysis
 
 An important component of our project is translating predictive insights into potential business value.
 
@@ -373,7 +373,7 @@ The financial framework therefore serves as a foundation for future decision opt
 
 ---
 
-## 🖥️ Interactive Supply Chain Risk Radar
+##  Interactive Supply Chain Risk Radar
 
 To translate our machine learning experiments into a practical decision-support tool, we developed an interactive Streamlit dashboard.
 
@@ -433,7 +433,7 @@ See [Installation and Getting Started](#-installation-and-getting-started) for i
 
 ---
 
-## 💻 Technology Stack
+##  Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -449,7 +449,7 @@ See [Installation and Getting Started](#-installation-and-getting-started) for i
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 .
@@ -494,7 +494,7 @@ See [Installation and Getting Started](#-installation-and-getting-started) for i
 
 ---
 
-## 🚀 Installation and Getting Started
+##  Installation and Getting Started
 
 ### Prerequisites
 
