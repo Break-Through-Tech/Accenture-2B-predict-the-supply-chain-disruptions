@@ -389,7 +389,7 @@ Key functionalities include:
 
 ---
 
-## 🚀 Next Steps
+##  Next Steps
 
 ### 1. Improve Model Generalization
 
@@ -443,7 +443,7 @@ Continue developing the Streamlit Supply Chain Risk Radar with automated data in
 
 ---
 
-## 📝 License
+## License
 
 No open-source license has been specified for this project yet.
 
@@ -451,7 +451,7 @@ A license such as the [MIT License](https://opensource.org/license/mit) may be c
 
 ---
 
-## 📄 References
+## References
 
 1. [Kaggle – Datathon 2022 UPC Accenture](https://www.kaggle.com/competitions/datathon-2022-upc-accenture/overview) — Original challenge dataset reference.
 2. [Scikit-learn Documentation](https://scikit-learn.org/stable/) — Machine learning models, preprocessing, and evaluation.
@@ -461,7 +461,7 @@ A license such as the [MIT License](https://opensource.org/license/mit) may be c
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 We would like to thank:
 
